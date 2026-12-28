@@ -33,4 +33,19 @@ public class StudentDAO {
         }
         return list;
     }
+
+    // CREATE: Insert a new student into the database
+    public void addStudent(Student student) throws SQLException {
+        String sql = "INSERT INTO students (matric_no, name, email, program) VALUES (?, ?, ?, ?)";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, student.getMatricNo());
+            ps.setString(2, student.getName());
+            ps.setString(3, student.getEmail());
+            ps.setString(4, student.getProgram());
+            ps.executeUpdate();
+        }
+    }
 }
